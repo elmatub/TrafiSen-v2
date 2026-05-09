@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    /* TrafiSen Design System Colors */
+    --color-primary: #1A6B3A;
+    --color-primary-dark: #145529;
+    --color-primary-light: #2D9B54;
+    --color-accent: #C49A1A;
+    --color-accent-dark: #A07F15;
+    --color-accent-light: #E5B82A;
+    --color-white: #FFFFFF;
+    --color-black: #1A1A1A;
+  }
+
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+  }
+}
+
+@layer components {
+  /* TrafiSen custom components */
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primaryDark transition-colors;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-white hover:bg-accentDark transition-colors;
+  }
+
+  .card-trafisen {
+    @apply bg-white rounded-xl shadow-md p-4;
+  }
+
+  .gradient-hero {
+    background: linear-gradient(135deg, #1A6B3A 0%, #145529 100%);
+  }
+
+  .gradient-accent {
+    background: linear-gradient(135deg, #C49A1A 0%, #E5B82A 100%);
+  }
+
+  /* Badge styles */
+  .badge-bronze {
+    @apply bg-amber-100 text-amber-800 border border-amber-300;
+  }
+
+  .badge-silver {
+    @apply bg-gray-100 text-gray-700 border border-gray-300;
+  }
+
+  .badge-gold {
+    @apply bg-yellow-100 text-yellow-700 border border-yellow-400;
+  }
+
+  .badge-platinum {
+    @apply bg-gradient-to-r from-purple-100 to-pink-100 text-purple-700 border border-purple-300;
+  }
+
+  /* Traffic severity */
+  .traffic-fluide {
+    @apply bg-green-500;
+  }
+
+  .traffic-dense {
+    @apply bg-yellow-500;
+  }
+
+  .traffic-bloque {
+    @apply bg-red-500;
+  }
+
+  .traffic-critique {
+    @apply bg-red-700;
+  }
+
+  /* Mobile nav safe area */
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 1rem);
+  }
+
+  /* Animations */
+  .animate-slide-in {
+    animation: slideIn 0.3s ease-out;
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-pulse-soft {
+    animation: pulseSoft 2s infinite;
+  }
+
+  @keyframes pulseSoft {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+}
+
+@layer utilities {
+  /* Text gradient */
+  .text-gradient-primary {
+    @apply bg-gradient-to-r from-primary to-primaryLight bg-clip-text text-transparent;
+  }
+
+  .text-gradient-accent {
+    @apply bg-gradient-to-r from-accent to-accentLight bg-clip-text text-transparent;
+  }
+
+  /* Glass effect */
+  .glass {
+    @apply bg-white/80 backdrop-blur-md;
+  }
+
+  /* Mobile-first utilities */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Custom scrollbar for web interfaces */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400;
+}
+
+/* Map placeholder styling */
+.map-placeholder {
+  @apply bg-gradient-to-br from-blue-100 to-blue-200;
+  background-image:
+    linear-gradient(rgba(26, 107, 58, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26, 107, 58, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
